@@ -7,9 +7,9 @@
 <meta property="og:description" content="黄金のバナナをむいて、空に8つの光を灯そう。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://virtualbanana877.github.io/MerryBananas/">
-<meta property="og:image" content="https://virtualbanana877.github.io/MerryBananas/thumbnail.png">
+<meta property="og:image" content="https://virtualbanana877.github.io/MerryBananas/thumbnail.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://virtualbanana877.github.io/MerryBananas/thumbnail.png">
+<meta name="twitter:image" content="https://virtualbanana877.github.io/MerryBananas/thumbnail.png?v=2">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
@@ -147,7 +147,7 @@ if(n==8&&!finale){finale=true;
  addSparks(W/2,H*.18,90);navigator.vibrate&&navigator.vibrate([80,50,80,50,160]);
  if(ac)[72,76,79,84,88,91].forEach((m,i)=>bell(m,ac.currentTime+i*.14))}
 share()}
-function share(){const text=finale?'黄金のバナナをむいて、8つの光を灯したら、手紙が届いた。\nメリーバナナス🎄🍌 #メリーバナナス':'黄金のバナナを三度むくと、聖夜が開く。\nメリーバナナス🎄🍌 #メリーバナナス';$('x').href='https://x.com/intent/post?text='+encodeURIComponent(text)+(location.protocol.startsWith('http')?'&url='+encodeURIComponent(location.href.split('#')[0]):'')}
+function share(){const text=finale?'黄金のバナナをむいて、8つの光を灯したら、手紙が届いた。\nメリーバナナス🎄🍌 #メリーバナナス':'黄金のバナナを三度むくと、聖夜が開く。\nメリーバナナス🎄🍌 #メリーバナナス';$('x').href='https://x.com/intent/post?text='+encodeURIComponent(text)+(location.protocol.startsWith('http')?'&url='+encodeURIComponent(location.origin+location.pathname+'?v=2'):'')}
 c.onclick=e=>{const r=c.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)};
 c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tap(W*Math.random(),H*Math.random()*.7)}};
 function soundBtn(){$('snd').textContent=soundOn?'音：入':'音：切';$('snd').setAttribute('aria-pressed',soundOn)}
@@ -161,7 +161,7 @@ q.fillStyle='#0a1a36';q.fillRect(0,0,k.width,k.height);q.drawImage(c,0,c.width*.
 q.fillStyle='#e9c46a';q.textAlign='center';q.font=`700 ${k.width*.07}px 'Shippori Mincho',serif`;q.fillText('メリーバナナス',k.width/2,k.width*.11);
 if(finale){q.fillStyle='#eef2ff';q.font=`700 ${k.width*.038}px 'Shippori Mincho',serif`;q.fillText('来てくれて、ありがとう。今夜はゆっくり、あたたかく。',k.width/2,k.height-k.width*.085);q.fillStyle='#e9c46a';q.font=`700 ${k.width*.03}px 'Shippori Mincho',serif`;q.fillText(`${nowD.getMonth()+1}月${nowD.getDate()}日の夜、あなたが灯した8つの光`,k.width/2,k.height-k.width*.035)}
 k.toBlob(async b=>{const f=new File([b],'merry-bananas.png',{type:'image/png'});
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'メリーバナナス',text:'黄金のバナナをむいて、8つの光を灯したら、手紙が届いた。\nメリーバナナス🎄🍌 #メリーバナナス',url:location.href.split('#')[0]});return}catch(e){if(e.name=='AbortError')return}}
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'メリーバナナス',text:'黄金のバナナをむいて、8つの光を灯したら、手紙が届いた。\nメリーバナナス🎄🍌 #メリーバナナス',url:location.origin+location.pathname+'?v=2'});return}catch(e){if(e.name=='AbortError')return}}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})};
 const nowD=new Date(),greet=(nowD.getMonth()==11&&nowD.getDate()==24)?'クリスマスイブの夜へ、ようこそ。黄金のバナナを三度むいて':(nowD.getMonth()==11&&nowD.getDate()==25)?'クリスマスの夜へ、ようこそ。黄金のバナナを三度むいて':'黄金のバナナを、三度そっとむいてください';
 $('msg').textContent=greet;size();draw();
