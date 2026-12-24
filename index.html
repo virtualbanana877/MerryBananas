@@ -2,9 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>メリーバナナス!</title>
-<meta name="description" content="黄金のバナナを三度むくと、バナナを飾った大きなクリスマスツリーが現れる。空に25の光を灯して、聖夜を満ちさせよう。">
+<meta name="description" content="黄金のバナナを三度むくと、バナナを飾った大きなクリスマスツリーが現れる。空に8つの光を灯して、聖夜を満ちさせよう。">
 <meta property="og:title" content="メリーバナナス!">
-<meta property="og:description" content="黄金のバナナをむいて、空に25の光を灯そう。">
+<meta property="og:description" content="黄金のバナナをむいて、空に8つの光を灯そう。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="thumbnail.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,12 +22,21 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 h1,p,nav{position:relative;z-index:3}
 canvas{flex:1;min-height:0;width:100%;max-width:600px;touch-action:manipulation;cursor:pointer}
 nav{display:flex;gap:8px;margin:8px;min-height:44px}
+#dots{display:flex;gap:9px;height:14px;align-items:center;position:relative;z-index:3}
+#dots i{width:7px;height:7px;border-radius:50%;border:1px solid #e9c46a88;transition:.5s}
+#dots i.on{background:#ffe28a;box-shadow:0 0 12px #ffe28a;border-color:#ffe28a}
+#letter{position:fixed;left:50%;bottom:82px;transform:translate(-50%,24px);z-index:4;width:min(88vw,430px);box-sizing:border-box;padding:18px 22px 14px;border:1px solid #e9c46a99;background:rgba(5,12,28,.78);backdrop-filter:blur(8px);box-shadow:0 18px 50px #0009;opacity:0;pointer-events:none;transition:opacity 1.2s,transform 1.2s}
+#letter.show{opacity:1;transform:translate(-50%,0)}
+#letter p{margin:0;font-size:17px;line-height:1.9;letter-spacing:.06em}
+#letter small{display:block;margin-top:10px;color:#e9c46a;font-size:12px;letter-spacing:.12em}
 button,a{font:inherit;font-size:13px;border:1px solid var(--gold);border-radius:2px;padding:11px 14px;background:transparent;color:var(--gold);text-decoration:none;cursor:pointer}
 [hidden]{display:none}
 </style></head><body>
 <h1 id="h">聖バナナ降臨</h1>
 <p id="msg" aria-live="polite">黄金のバナナを、三度そっとむいてください</p>
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <canvas id="c" tabindex="0" aria-label="バナナをむく、ツリーに光を灯す"></canvas>
+<div id="letter" aria-live="polite"><p>来てくれて、ありがとう。<br>今年も、よく頑張ったね。<br>今夜はゆっくり、あたたかく。<br>メリーバナナス！</p><small id="letterDate"></small></div>
 <nav><button id="snd" hidden>曲を止める</button><button id="again" hidden>最初から</button><button id="save" hidden>画像を保存</button><a id="x" hidden target="_blank" rel="noopener">Xに投稿</a></nav>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d'),$=id=>document.getElementById(id);
@@ -78,12 +87,12 @@ for(let k=0;k<=i;k++){const x=W/2+(i?(k/i-.5)*hw*1.25:0);face(x,b-h*.02+(k%2)*h*
 for(let i=0;i<60;i++){const p=i/59,a=p*26,y=top+h*(.08+p*.72),x=W/2+Math.sin(a)*w*(.04+p*.41);
 if(Math.cos(a)>-.2)dot(x,y,2.2,Math.sin(now/300+i)>0?'#fff4c2':'#c9a648',10)}
 rays(W/2,top,h*(finale?.36:.2));face(W/2,top+h*.08,h*.18);g.restore();
-if(orn.length>1){g.strokeStyle='rgba(255,226,138,.28)';g.lineWidth=1;g.beginPath();orn.forEach((o,i)=>i?g.lineTo(o.x*W,o.y*H):g.moveTo(o.x*W,o.y*H));g.stroke()}
+if(orn.length>1){g.strokeStyle='rgba(255,226,138,.28)';g.lineWidth=1;g.beginPath();orn.forEach((o,i)=>i?g.lineTo(o.x*W,o.y*H):g.moveTo(o.x*W,o.y*H));if(finale&&orn.length>=8)g.closePath();g.stroke()}
 for(const o of orn)dot(o.x*W,o.y*H,4+Math.sin(now/250+o.x*40),o.c,18)
 }
 function addSparks(x,y,n=18,col='#ffe28a'){for(let i=0;i<n;i++){const a=Math.random()*7,v=.6+Math.random()*3.2;sparks.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v-1,r:1+Math.random()*2.4,c:col,life:1})}}
 function skyFX(now){
- if(peel>=3&&orn.length){const a=Math.min(.32,.05+orn.length*.011);for(let k=0;k<3;k++){g.beginPath();for(let x=0;x<=W;x+=18){const y=H*(.10+k*.055)+Math.sin(x/W*5+now/2400+k)*22;x?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=`rgba(${k==1?'140,220,255':'110,255,190'},${a/(k+1)})`;g.lineWidth=18-k*4;g.lineCap='round';g.stroke()}}
+ if(peel>=3&&orn.length){const a=Math.min(.34,.05+Math.min(orn.length,8)*.036);for(let k=0;k<3;k++){g.beginPath();for(let x=0;x<=W;x+=18){const y=H*(.10+k*.055)+Math.sin(x/W*5+now/2400+k)*22;x?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=`rgba(${k==1?'140,220,255':'110,255,190'},${a/(k+1)})`;g.lineWidth=18-k*4;g.lineCap='round';g.stroke()}}
  if(peel>=3&&now-lastShot>8000){lastShot=now;shots.push({x:W*(.15+Math.random()*.6),y:H*(.06+Math.random()*.18),u:7+Math.random()*4,v:3.4,life:1})}
  shots=shots.filter(q=>q.life>0);for(const q of shots){q.x+=q.u;q.y+=q.v;q.life-=.012;const gr=g.createLinearGradient(q.x,q.y,q.x-q.u*13,q.y-q.v*13);gr.addColorStop(0,`rgba(255,246,200,${q.life})`);gr.addColorStop(1,'rgba(255,246,200,0)');g.strokeStyle=gr;g.lineWidth=2.5;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x-q.u*13,q.y-q.v*13);g.stroke();dot(q.x,q.y,2.4,'#fff6c8',12)}
 }
@@ -117,7 +126,7 @@ if(peel<3){peel++;
  boom=performance.now();
  fx=Array.from({length:190},()=>{const a=Math.random()*7,v=3+Math.random()*11;return{x:W/2,y:H/2,u:Math.cos(a)*v,v:Math.sin(a)*v,r:1+Math.random()*3}});
  try{play();[36,48,60,67,72,76].forEach(m=>note(m,ac.currentTime,2.5,.05));bell(84,ac.currentTime);navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
- $('h').textContent='メリーバナナス';$('msg').textContent='空をタップして、25の光を灯してください';
+ $('h').textContent='メリーバナナス';$('msg').textContent='空に、8つの光を灯してください。言葉が集まっていきます';
  $('snd').hidden=$('again').hidden=$('x').hidden=$('save').hidden=false;$('snd').textContent='曲を止める';share();return}
 if(y<H*.24&&Math.abs(x-W/2)<78){const words=['今年も、よくここまで来たね','あなたの夜に、やさしい光を','願いごと、そっと星に預けて','メリーバナナス！ よい聖夜を'];
  $('msg').textContent=words[Math.floor(Math.random()*words.length)];addSparks(W/2,H*.16,34);
@@ -125,24 +134,27 @@ if(y<H*.24&&Math.abs(x-W/2)<78){const words=['今年も、よくここまで来�
 orn.push({x:x/W,y:y/H,c:['#ffe28a','#8fd8ff','#ff7a8a','#ffffff'][orn.length%4]});if(orn.length>100)orn.shift();
 addSparks(x,y,14,orn[orn.length-1].c);
 if(ac)note([72,74,76,79,81,84,86,88][(orn.length-1)%8]+(orn.length>16?4:0),ac.currentTime,1.5,.07);
-const n=orn.length,mile={1:'ひとつ、光が灯った',7:'七つの光が、夜空に集まった',14:'ツリーが、あなたの光で息をしている',21:'あと少しで、聖夜が満ちる'};
-if(mile[n])$('msg').textContent=mile[n]+`（${n} / 25）`;
-else if(n<25)$('msg').textContent=`光は ${n} / 25。空に、あなたの星座を描いて`;
-if(n==25&&!finale){finale=true;$('msg').textContent='あなたの聖夜に、光が満ちました。メリーバナナス！';
+const n=orn.length,words=['来てくれて','ありがとう','今年も','よく頑張ったね','今夜は','ゆっくり','あたたかく','メリーバナナス！'];
+document.querySelectorAll('#dots i').forEach((d,i)=>d.className=i<Math.min(n,8)?'on':'');
+if(n<=8)$('msg').textContent=words[n-1]+`　（${n} / 8）`;
+if(n==8&&!finale){finale=true;
+ setTimeout(()=>{$('letterDate').textContent=`${nowD.getMonth()+1}月${nowD.getDate()}日の夜、あなたが灯した8つの光 ― バーチャルバナナ`;$('letter').className='show'},900);
  for(let i=0;i<12;i++)shots.push({x:W*Math.random()*.8,y:H*(.04+Math.random()*.2),u:6+Math.random()*5,v:3+Math.random()*2,life:1});
  addSparks(W/2,H*.18,90);navigator.vibrate&&navigator.vibrate([80,50,80,50,160]);
  if(ac)[72,76,79,84,88,91].forEach((m,i)=>bell(m,ac.currentTime+i*.14))}
 share()}
-function share(){const n=orn.length;$('x').href='https://x.com/intent/post?text='+encodeURIComponent('メリーバナナス 🎄🍌 黄金のバナナをむいたら、聖夜のツリーが現れた'+(n?`(灯した光${n}個)`:'')+(finale?'\n25の光を灯して、聖夜を満ちさせた':'')+'\n#バーチャルバナナ')+(location.protocol.startsWith('http')?'&url='+encodeURIComponent(location.href.split('#')[0]):'')}
+function share(){const n=orn.length;$('x').href='https://x.com/intent/post?text='+encodeURIComponent('メリーバナナス 🎄🍌 黄金のバナナをむいたら、聖夜のツリーが現れた'+(n?`(灯した光${n}個)`:'')+(finale?'\n8つの光を灯して、聖夜を満ちさせた':'')+'\n#バーチャルバナナ')+(location.protocol.startsWith('http')?'&url='+encodeURIComponent(location.href.split('#')[0]):'')}
 c.onclick=e=>{const r=c.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)};
 c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tap(W*Math.random(),H*Math.random()*.7)}};
 $('snd').onclick=()=>{if(playing){stop();$('snd').textContent='曲を流す'}else{play();$('snd').textContent='曲を止める'}};
-$('again').onclick=()=>{peel=t=boom=0;u=[0,0,0];orn=[];sparks=[];shots=[];finale=false;$('again').hidden=$('x').hidden=$('save').hidden=true;$('h').textContent='聖バナナ降臨';$('msg').textContent='黄金のバナナを、三度そっとむいてください'};
-$('save').onclick=()=>{const k=document.createElement('canvas'),q=k.getContext('2d');k.width=c.width;k.height=c.height+c.width*.16;
+$('again').onclick=()=>{peel=t=boom=0;u=[0,0,0];orn=[];sparks=[];shots=[];finale=false;$('letter').className='';document.querySelectorAll('#dots i').forEach(d=>d.className='');$('again').hidden=$('x').hidden=$('save').hidden=true;$('h').textContent='聖バナナ降臨';$('msg').textContent=greet};
+$('save').onclick=()=>{const k=document.createElement('canvas'),q=k.getContext('2d');k.width=c.width;k.height=c.height+c.width*(finale?.30:.16);
 q.fillStyle='#0a1a36';q.fillRect(0,0,k.width,k.height);q.drawImage(c,0,c.width*.16);
 q.fillStyle='#e9c46a';q.textAlign='center';q.font=`700 ${k.width*.07}px 'Shippori Mincho',serif`;q.fillText('メリーバナナス',k.width/2,k.width*.11);
+if(finale){q.fillStyle='#eef2ff';q.font=`700 ${k.width*.038}px 'Shippori Mincho',serif`;q.fillText('来てくれて、ありがとう。今夜はゆっくり、あたたかく。',k.width/2,k.height-k.width*.085);q.fillStyle='#e9c46a';q.font=`700 ${k.width*.03}px 'Shippori Mincho',serif`;q.fillText(`${nowD.getMonth()+1}月${nowD.getDate()}日の夜、あなたが灯した8つの光`,k.width/2,k.height-k.width*.035)}
 k.toBlob(async b=>{const f=new File([b],'merry-bananas.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})};
-size();draw();
+const nowD=new Date(),greet=(nowD.getMonth()==11&&nowD.getDate()==24)?'クリスマスイブの夜へ、ようこそ。黄金のバナナを三度むいて':(nowD.getMonth()==11&&nowD.getDate()==25)?'クリスマスの夜へ、ようこそ。黄金のバナナを三度むいて':'黄金のバナナを、三度そっとむいてください';
+$('msg').textContent=greet;size();draw();
 </script></body></html>
